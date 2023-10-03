@@ -1,4 +1,4 @@
-# SAT-STEP documentation
+# Description
 
 SAT-STEP is a project for University of Helsinki course Software engineering project. The app visualizes how [CaDiCal](https://github.com/arminbiere/cadical) SAT-solver works using sudoku as an example problem.
 
