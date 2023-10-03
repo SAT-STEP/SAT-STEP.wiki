@@ -2,6 +2,8 @@
 
 SAT-STEP is a project for University of Helsinki course Software engineering project. The app visualizes how [CaDiCal](https://github.com/arminbiere/cadical) SAT-solver works using sudoku as an example problem.
 
+This wiki contains the documentation for the app.
+
 ## Installation
 
 1. Make sure you have rust 1.72 installed.
