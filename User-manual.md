@@ -1,0 +1,55 @@
+# Using the app
+
+This manual provides information needed to install and use SAT-STEP app.
+
+## Installation
+
+1. Install rust 1.72. Please follow the official [instructions](https://www.rust-lang.org/tools/install).
+2. Clone the GitHub [repository](https://github.com/SAT-STEP/SAT-STEP).
+3. In the cloned repository, build the app by running `cargo build`
+4. Start the app by running `cargo run`. You should see the app window open.
+
+## Opening a file
+
+Open a sudoku clue file by clicking the "Open file" button, and choosing a sudoku clue file.
+
+### Sudoku clue file format
+
+Sudoku clues are read from a `.txt`-file. The GitHub repository has example files in [data](https://github.com/SAT-STEP/SAT-STEP/tree/main/data) directory. `sample_sudoku.txt` has a complicated sudoku, and `sudoku1.txt` a simpler one.
+
+Input files should look like this for example:
+```
+..4.5....
+9..7346..
+..3.21.49
+.35.9.48.
+.9.....3.
+.76.1.92.
+31.97.2..
+..9182..3
+....6.1..
+```
+
+## Solving the sudoku
+
+You can solve the sudoku by clicking the "Solve sudoku" button. This should not take long at all, and works even for an empty sudoku grid. After the solving has finished, you should see the sudoku grid filled on the right, and a list of constraints learned by CaDiCal on the left.
+
+## Constraints list
+
+The constraint list contains all constraints learned by CaDiCal. The constraints consist of cell-value combinations, for example `5(1,1)` means number 5 in cell on row 1 column 1. Multiple of these on a single row means, that one or more of them has to be true. A constraint that looks like `5(1,1) v ~2(1,1)` means, that in the row 1 column 1 there has to be either 5, or something else than 2. The ~ means a negation here.
+
+### Little numbers
+
+You can visualize the constraints as little numbers by clicking the constraint.
+
+### Filtering constraints
+
+The amount of learned constraints varies greatly, from a few hundred to tens of thousands. The constraints can be filtered by a few different criteria to help focus on a smaller amount of constraints. Multiple filters can be used at the same time.
+
+#### Filter by length
+
+You can set a max length for the constraints.
+
+#### Filter by cell
+
+You can click a sudoku cell, to only see the constraints where at least one of the conditions point to that cell. Clicking another cell changes the focused cell, and clicking the same one again clears the filter.
