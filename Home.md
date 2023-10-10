@@ -4,10 +4,6 @@ SAT-STEP is a project for University of Helsinki course Software engineering pro
 
 This wiki contains the documentation for the app.
 
-## Installation
-
-1. Make sure you have rust 1.72 installed.
-2. `git clone https://github.com/SAT-STEP/SAT-STEP.git`
-3. `cargo build -r`
-4. `cargo run`
+- [The user manual](https://github.com/SAT-STEP/SAT-STEP/wiki/User-manual) contains installation instructions, as well as a guide for using the app.
+- [Technical documentation](https://github.com/SAT-STEP/SAT-STEP/wiki/Technical-documentation) has technical details and explanations intended for development of the app or learning how it works under the hood.
 
