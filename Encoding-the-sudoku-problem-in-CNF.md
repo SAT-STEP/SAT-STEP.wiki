@@ -10,11 +10,11 @@ One simple way of doing the CNF conversion is based on having a boolean variable
 There are multiple ways of making sure the solving process follows the rules of Sudoku, and this program allows the user to choose between some of them by adding or removing a specific type of constraint from the initial setup by using checkboxes.
 
 Setting the variables according to the clues, and adding
-- [Cell at least one](https://github.com/SAT-STEP/SAT-STEP/wiki/_new#cell-at-least-one) and [Sudoku has unique values](https://github.com/SAT-STEP/SAT-STEP/wiki/_new#sudoku-has-unique-values)
+- [Cell at least one](https://github.com/SAT-STEP/SAT-STEP/wiki/Encoding-the-sudoku-problem-in-CNF#cell-at-least-one) and [Sudoku has unique values](https://github.com/SAT-STEP/SAT-STEP/wiki/Encoding-the-sudoku-problem-in-CNF#sudoku-has-unique-values)
 
 OR
 
-- [Cell at most one](https://github.com/SAT-STEP/SAT-STEP/wiki/_new#cell-at-most-one) and [Sudoku has all values](https://github.com/SAT-STEP/SAT-STEP/wiki/_new#sudoku-has-all-values)
+- [Cell at most one](https://github.com/SAT-STEP/SAT-STEP/wiki/Encoding-the-sudoku-problem-in-CNF#cell-at-most-one) and [Sudoku has all values](https://github.com/SAT-STEP/SAT-STEP/wiki/Encoding-the-sudoku-problem-in-CNF#sudoku-has-all-values)
 
 is sufficient to make the solver always give a valid solution, if one is possible.
 
