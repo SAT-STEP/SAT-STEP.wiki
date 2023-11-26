@@ -20,6 +20,30 @@ rfd [documentation](https://docs.rs/rfd/latest/rfd/)
 
 You can use the `cargo` command `cargo doc --open --no-deps --document-private-items` to view documentation generated directly from the source code. This will be the most up-to-date documentation available! This document aims to provide a higher-level overview of the overall structure, intended as a supplement to the source-based documentation.
 
+## Overview of each file
+```
+.
+├── app_state.rs  -  State info for the main app struct SATApp
+├── cadical_wrapper.rs  -  Interfacing with CaDiCal
+├── cnf
+│   ├── binary_encoding.rs  -  Functions for binary based CNF encoding
+│   └── decimal_encoding.rs  -  Functions for decimal based CNF encoding
+├── cnf.rs  -  Code that the rest of the app can use for dealing with CNF variables
+├── ctrl_obj.rs  -  Traits and structs for constraints and conflicts. Displayed using controllable_list.rs
+├── error.rs  -  Struct for errors
+├── filtering.rs  -  Code for filtering the constraint list shown in the GUI
+├── gui
+│   ├── conrollable_list.rs  -  GUI for listing 'controllable objects' (constraints and conflicts)
+│   ├── controls.rs  -  GUI code for all the separate controls on the left side (buttons, text_input, checkboxes, etc.)
+│   ├── sudoku_cell.rs  -  Struct and GUI code for an individual sudoku cell
+│   └── sudoku_grid.rs  -  GUI code for the sudoku grid (not the individual cells)
+├── gui.rs  -  High-level GUI code. Most of the actual GUI is done is sub-modules under src/gui/
+├── lib.rs  -  Structs `ConstraintList` and `Trail` used in multiple places
+├── main.rs  -  Boilerplate init code
+├── sudoku.rs  -  Functions focused on the Sudoku puzzle itself
+└── tests.rs  -  Tests for lib.rs
+```
+
 ## High-level structure
 Due to the way GUI code is mostly implemented as methods of a single top-level `SATApp` struct, some things which might be structs or classes normally are simply data structures like vectors. For this reason, the following diagram combines multiple types of things. Without this, the overall structure would be less clear
 
