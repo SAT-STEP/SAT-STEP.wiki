@@ -1,52 +1,124 @@
-## Dependencies
+# Notable dependencies
 ### GUI library
 This project uses [egui](https://github.com/emilk/egui) for the graphical user interface. This was chosen for the simplicity and support for the needed platforms (Linux, Mac and Windows).
 
 egui [documentation](https://docs.rs/egui/latest/egui/)
 
 ### CaDiCal
-[CaDiCal](https://github.com/arminbiere/cadical) is the SAT-solver at the core of this app. We use the [rust bindings](https://github.com/mmaroti/cadical-rs) for communication between CaDiCal and the app. 
+[CaDiCal](https://github.com/arminbiere/cadical) is the SAT-solver at the core of this app. We use the [rust bindings](https://github.com/mmaroti/cadical-rs) for communication between CaDiCal and the app. Some changes were made to CaDiCal and it's rust bindings to allow us to extract more information about the solving process. This is why this repository includes the source code for these.
 
 cadiral-rs [documentation](https://docs.rs/cadical/latest/cadical/)
 
 ### rfd (Rusty file dialogue)
-[Rfd](https://github.com/PolyMeilex/rfd) is a library that handles the file dialogue on all three platforms. On linux there can occur problems, if you are missing a needed package. More info about this can be found in rfd's documentation. Compiling a release version of rfd can take ages, which is the reason we suggest building the project without the `-r` flag.
+[Rfd](https://github.com/PolyMeilex/rfd) is a library that handles the file dialogue on all three platforms. On linux there can be problems, if you are missing a needed package. More info about this can be found in rfd's documentation. Compiling a release version of rfd can take ages, which is the reason we suggest building the project without the `-r` flag.
 
 rfd [documentation](https://docs.rs/rfd/latest/rfd/)
 
-## Code filestructure
+# Codebase structure
+
+## Source-based documentation with `cargo`
+
+You can use the `cargo` command `cargo doc --open --no-deps --document-private-items` to view documentation generated directly from the source code. This will be the most up-to-date documentation available! This document aims to provide a higher-level overview of the overall structure, intended as a supplement to the source-based documentation.
+
+## High-level structure
+Due to the way GUI code is mostly implemented as methods of a single top-level `SATApp` struct, some things which might be structs or classes normally are simply data structures like vectors. For this reason, the following diagram combines multiple types of things. Without this, the overall structure would be less clear
+
+```mermaid
+classDiagram
+
+class SATApp
+<<struct>> SATApp
+SATApp *-- "81" SudokuCell
+SATApp *-- ConstraintList
+SATApp *-- Trail
+SATApp *-- CadicalCallbackWrapper
+SATApp *-- Solver
+SATApp *-- "*" CnfVariable
+SATApp *-- AppState
+
+class SudokuCell
+<<gui_struct>> SudokuCell
+SudokuCell --> CnfVariable
+SudokuCell --> AppState
+
+class ConstraintList
+<<struct>> ConstraintList
+
+class Trail
+<<struct>> Trail
+Trail --> CnfVariable
+Trail --> EncodingType
+
+class CadicalCallbackWrapper
+<<struct>> CadicalCallbackWrapper
+CadicalCallbackWrapper --> CaDiCal
+
+class Solver
+<<struct>> Solver
+Solver --> CaDiCal
+
+class CnfVariable
+<<struct>> CnfVariable
+CnfVariable --> EncodingType
+CnfVariable --* cnf
+
+class AppState
+<<struct>> AppState
+AppState *-- ListFilter
+AppState *-- EncodingType
+
+class ListFilter
+<<struct>> ListFilter
+ListFilter --> EncodingType
+ListFilter --> CnfVariable
+ListFilter --> ConstraintList
+
+class EncodingType
+<<enum>> EncodingType
+
+class CaDiCal
+<<dependency>> CaDiCal
+
+class cnf
+<<mod>> cnf
+cnf *-- binary_encoding
+cnf *-- decimal_encoding
+
+class binary_encoding
+<<mod>> binary_encoding
+binary_encoding --> CadicalCallbackWrapper
+binary_encoding --> Solver
+
+class decimal_encoding
+<<mod>> decimal_encoding
+decimal_encoding --> CadicalCallbackWrapper
+decimal_encoding --> Solver
+
+class controllable_list
+<<gui_mod>> controllable_list
+controllable_list -- SATApp
+controllable_list --> CnfVariable
+controllable_list --> ctrl_obj
+
+class ctrl_obj
+<<mod>> ctrl_obj
+ctrl_obj --> CnfVariable
+ctrl_obj --> AppState
+ctrl_obj --> Trail
+
+class controls
+<<gui_mod>> controls
+controls -- SATApp
+
+class sudoku_grid
+<<gui_mod>> sudoku_grid
+sudoku_grid -- SATApp
+sudoku_grid --> CnfVariable
+
+class sudoku
+<<mod>> sudoku
+sudoku --> EncodingType
+sudoku --> CadicalCallbackWrapper
+sudoku --> Solver
+sudoku <-- controls
 ```
-.
-├── app_state.rs
-├── cadical_wrapper.rs
-├── cnf_converter.rs
-├── error.rs
-├── filtering.rs
-├── gui
-│   ├── constraint_list.rs
-│   └── sudoku_grid.rs
-├── gui.rs
-├── lib.rs
-├── main.rs
-└── tests.rs
-```
-
-## App logic
-### Solving sudoku
-Code related to solving the sudoku is divided in the following files:
-- lib.rs contains the functions used by the button in GUI for reading and solving the sudoku
-- cnf_converter.rs contains functions for parsing the sudoku into a form used by CaDiCal
-
-### Constraints
-- lib.rs contains ConstraintList struct, that is a Rc to prevent CaDiCal from dropping learned constraints after solving the sudoku
-- cadical_wrapper.rs contains the callback wrapper used to get the constraints learned by CaDiCal
-#### Filtering constraints
-- app_state.rs has some wrappers used from the GUI for filtering constraints
-- filtering.rs contains the `ListFilter` struct
-
-## GUI code
-The GUI code is currently divided in three files:
-- gui.rs contains the main app struct `SATApp` with the code needed for the gui to work
-- app_state.rs contains `AppState` struct for variables needed for the GUI to prevent the main app struct from having too many fields
-- gui/sudoku_grid.rs contains the right half of the GUI, which includes the sudoku grid and filtering by clicking a cell
-- gui/constraint_list.rs has the left half or the GUI, which includes the buttons, most of the filtering controls, and the list of learned constraints
