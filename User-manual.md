@@ -22,11 +22,13 @@ This manual provides information needed to install and use SAT-STEP app.
 
 To update the program when using `git`, simply run `git pull` in the program directory. Without `git`, get the latest version by redoing step 2b of the installation and copying any sudoku files you have in the program directory over to the new one.
 
-## Opening a file
+## Getting a Sudoku to solve
 
-Open a sudoku clue file by clicking the "Open file" button, and choosing a sudoku clue file.
+### Opening a file
 
-### Sudoku clue file format
+Open a sudoku clue file by clicking the "Open file" button (hotkey "O"), and choosing a sudoku clue file.
+
+#### Sudoku clue file format
 
 Sudoku clues are read from a `.txt`-file. The GitHub repository has example files in [data](https://github.com/SAT-STEP/SAT-STEP/tree/main/data) directory. `sample_sudoku.txt` has a complicated sudoku, and `sudoku1.txt` a simpler one.
 
@@ -42,6 +44,10 @@ Input files should look like this for example:
 ..9182..3
 ....6.1..
 ```
+
+### Manual input, editing and saving
+
+It is possible to enter a sudoku manually with the "New" button (hotkey "N"). An indicator "N" will appear on the top left of the grid. Select a cell by clicking on it, or move the selection with the arrow keys. Set a clue with the number keys, or clear a clue with backspace. You can also edit a sudoku you previously entered, or read from a file, using the same controls. This is done with the "Edit" button (hotkey "E"). You can save a solved or unsolved sudoku for later with "Save" (hotkey "S").
 
 ## Solving the sudoku
 
