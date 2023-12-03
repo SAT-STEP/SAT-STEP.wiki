@@ -29,11 +29,11 @@ You can use the `cargo` command `cargo doc --open --no-deps --document-private-i
 │   ├── binary_encoding.rs  -  Functions for binary based CNF encoding
 │   └── decimal_encoding.rs  -  Functions for decimal based CNF encoding
 ├── cnf.rs  -  Code that the rest of the app can use for dealing with CNF variables
-├── ctrl_obj.rs  -  Traits and structs for constraints and conflicts. Displayed using controllable_list.rs
+├── ctrl_obj.rs  -  Traits and structs for constraints. Displayed using controllable_list.rs
 ├── error.rs  -  Struct for errors
 ├── filtering.rs  -  Code for filtering the constraint list shown in the GUI
 ├── gui
-│   ├── conrollable_list.rs  -  GUI for listing 'controllable objects' (constraints and conflicts)
+│   ├── conrollable_list.rs  -  GUI for listing 'controllable objects' (constraints)
 │   ├── controls.rs  -  GUI code for all the separate controls on the left side (buttons, text_input, checkboxes, etc.)
 │   ├── sudoku_cell.rs  -  Struct and GUI code for an individual sudoku cell
 │   └── sudoku_grid.rs  -  GUI code for the sudoku grid (not the individual cells)
@@ -41,7 +41,8 @@ You can use the `cargo` command `cargo doc --open --no-deps --document-private-i
 ├── lib.rs  -  Structs `ConstraintList` and `Trail` used in multiple places
 ├── main.rs  -  Boilerplate init code
 ├── sudoku.rs  -  Functions focused on the Sudoku puzzle itself
-└── tests.rs  -  Tests for lib.rs
+├── tests.rs  -  Tests for lib.rs
+└── warning.rs  -  Struct for non-critical warnings to show to the user
 ```
 
 ## High-level structure
@@ -90,12 +91,14 @@ class AppState
 <<struct>> AppState
 AppState *-- ListFilter
 AppState *-- EncodingType
+AppState *-- Warning
 
 class ListFilter
 <<struct>> ListFilter
 ListFilter --> EncodingType
 ListFilter --> CnfVariable
 ListFilter --> ConstraintList
+ListFilter --> Trail
 
 class EncodingType
 <<enum>> EncodingType
@@ -123,6 +126,7 @@ class controllable_list
 controllable_list -- SATApp
 controllable_list --> CnfVariable
 controllable_list --> ctrl_obj
+controllable_list --> SudokuCell
 
 class ctrl_obj
 <<mod>> ctrl_obj
@@ -145,4 +149,7 @@ sudoku --> EncodingType
 sudoku --> CadicalCallbackWrapper
 sudoku --> Solver
 sudoku <-- controls
+
+class Warning
+<<struct>> Warning
 ```
