@@ -73,9 +73,9 @@ Bit variables look like `B1(2,3)`, which means bit 1 (0 being the least signific
 
 (Binary) equality variables look like `EQ1(2,3);(4,5)`, which means bit 1 of cell on row 2 column 3 has the same value as the same bit of cell on row 4 column 5. The negation would mean the bits being different.
 
-## Little numbers
+## Little symbols
 
-You can visualize the constraints as little numbers by clicking the constraint.
+You can visualize the constraints as little symbols in the sudoku grid by clicking the constraint. The underlined symbols correspond to satisfied variables. Switching from "Learned constraint" to "Trail with conflict literals" will show the trail (variable values chosen) by CaDiCal which lead to learning the selected constraint. Now the underlined symbols are part of the conflict (contradiction) that CaDiCal detected.
 
 ## Filtering constraints
 
