@@ -79,7 +79,7 @@ You can visualize the constraints as little symbols in the sudoku grid by clicki
 
 ## Filtering constraints
 
-The amount of learned constraints varies greatly, from a few hundred to tens of thousands. The constraints can be filtered by a few different criteria to help focus on a smaller amount of constraints. Multiple filters can be used at the same time.
+The amount of learned constraints varies greatly, from a few hundred to tens of thousands. The constraints can be filtered by a few different criteria to help focus on a smaller amount of constraints. Multiple filters can be used at the same time. Clicking the "Select" button next to the max constraint length text field, or pressing the Enter key, will apply the filtering.
 
 ### Filter by length
 
