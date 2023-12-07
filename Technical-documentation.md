@@ -153,3 +153,8 @@ sudoku <-- controls
 class Warning
 <<struct>> Warning
 ```
+
+## Known issues
+This section is a list of things we feel should have been done differently. These could be useful when considering further development of the project.
+- Modifications to Cadical should have added with separate commits to a fork of Cadical. That way it would be easy to track modifications made by us.
+- Main app struct `SATApp` should consist of multiple smaller structs. This kind of is the case, but the `AppState` -struct should be divided by cathegories, like filtering, solving, etc.
