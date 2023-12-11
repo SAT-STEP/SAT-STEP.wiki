@@ -23,18 +23,19 @@ When the learned constraints mode is on:
 
 ![toggle_constr](https://github.com/SAT-STEP/SAT-STEP/assets/94612974/f76fb4f7-bed4-4602-99da-db133eaa826d)
 
-## Underlined little numbers
-<ins>Underlined</ins> little numbers are satisfied, and correspond to the satisfied variables of the constraint list on the left.
-IMG
-
 ## Little number colors
-Red, negative little numbers are correspond to red, negated variables. Blue correspond to non-negated variables. Letters denote equality variables.
+Red, negative little numbers are correspond to red, negated variables. Blue correspond to non-negated variables.
 
-![image](https://github.com/SAT-STEP/SAT-STEP/assets/94612974/1bb9a911-3cc6-4832-aece-742d73daefaa)
-
+![image](https://github.com/SAT-STEP/SAT-STEP/assets/94612974/432b33ee-a1ff-455a-96c5-a4358dc7766b)
 
 In _binary-based encoding_, there are no negated little numbers. Here little numbers denote all the numbers that are possible given the information we have on which bits of the number are 0 or 1. The "negated" variables are not really negations here, but only mean that the bit in question is 0.
-IMG
+
+The letters correspond to equality constraints, linking two cells together with one letter.
+
+![image](https://github.com/SAT-STEP/SAT-STEP/assets/94612974/ac198104-4e8d-4ccf-9fad-0255b93e25d1)
+
+## Underlined little numbers and letters
+<ins>Underlined</ins> little numbers and letters are satisfied, and correspond to the satisfied variables of the constraint list on the left.
 
 # Trail and conflict mode
 When the trail and conflict mode is on:
