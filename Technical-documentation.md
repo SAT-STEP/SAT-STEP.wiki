@@ -22,27 +22,31 @@ You can use the `cargo` command `cargo doc --open --no-deps --document-private-i
 
 ## Overview of each file
 ```
-.
-├── app_state.rs  -  State info for the main app struct SATApp
-├── cadical_wrapper.rs  -  Interfacing with CaDiCal
+./src
+├── app_state.rs		-  State info for the main app struct SATApp
+├── cadical_wrapper.rs		-  Interfacing with CaDiCal
 ├── cnf
-│   ├── binary_encoding.rs  -  Functions for binary based CNF encoding
-│   └── decimal_encoding.rs  -  Functions for decimal based CNF encoding
-├── cnf.rs  -  Code that the rest of the app can use for dealing with CNF variables
-├── ctrl_obj.rs  -  Traits and structs for constraints. Displayed using controllable_list.rs
-├── error.rs  -  Struct for errors
-├── filtering.rs  -  Code for filtering the constraint list shown in the GUI
+│   ├── binary_encoding.rs	-  Functions for binary based CNF encoding
+│   └── decimal_encoding.rs	-  Functions for decimal based CNF encoding
+├── cnf.rs			-  Code that the rest of the app can use for dealing with CNF variables
+├── ctrl_obj.rs			-  Traits and structs for constraints. Displayed using controllable_list.rs
+├── error.rs			-  Struct for errors
+├── filtering.rs		-  Code for filtering the constraint list shown in the GUI
 ├── gui
-│   ├── conrollable_list.rs  -  GUI for listing 'controllable objects' (constraints)
-│   ├── controls.rs  -  GUI code for all the separate controls on the left side (buttons, text_input, checkboxes, etc.)
-│   ├── sudoku_cell.rs  -  Struct and GUI code for an individual sudoku cell
-│   └── sudoku_grid.rs  -  GUI code for the sudoku grid (not the individual cells)
-├── gui.rs  -  High-level GUI code. Most of the actual GUI is done is sub-modules under src/gui/
-├── lib.rs  -  Structs `ConstraintList` and `Trail` used in multiple places
-├── main.rs  -  Boilerplate init code
-├── sudoku.rs  -  Functions focused on the Sudoku puzzle itself
-├── tests.rs  -  Tests for lib.rs
-└── warning.rs  -  Struct for non-critical warnings to show to the user
+│   ├── conrollable_list.rs	-  GUI for listing 'controllable objects' (constraints)
+│   ├── controls.rs		-  GUI code for all the separate controls on the left side (buttons, text_input, checkboxes, etc.)
+│   ├── statistics.rs		-  GUI code for presenting sudoku statistics and allowing CVS file exporting
+│   ├── sudoku_cell.rs		-  Struct and GUI code for an individual sudoku cell
+│   └── sudoku_grid.rs		-  GUI code for the sudoku grid (not the individual cells)
+├── gui.rs			-  High-level GUI code. Most of the actual GUI is done is sub-modules under src/gui/
+├── lib.rs			-  Structs `ConstraintList` and `Trail` used in multiple places
+├── main.rs			-  Boilerplate init code
+├── statistics.rs		-  Struct for statistics of solving sudoku and exporting data to CSV file
+├── sudoku.rs			-  Functions focused on the Sudoku puzzle itself
+├── tests.rs			-  Tests for lib.rs
+└── warning.rs			-  Struct for non-critical warnings to show to the user
+
+2 directories, 20 files
 ```
 
 ## High-level structure
