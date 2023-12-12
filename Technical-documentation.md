@@ -55,107 +55,153 @@ Due to the way GUI code is mostly implemented as methods of a single top-level `
 ```mermaid
 classDiagram
 
-class SATApp
-<<struct>> SATApp
-SATApp *-- "81" SudokuCell
-SATApp *-- ConstraintList
-SATApp *-- Trail
-SATApp *-- CadicalCallbackWrapper
-SATApp *-- Solver
-SATApp *-- "*" CnfVariable
-SATApp *-- AppState
+    class sudoku
+    <<mod>> sudoku
+    sudoku --> EncodingType
+    sudoku --> CadicalCallbackWrapper
+    sudoku --> GenericError
+    sudoku --> Solver
 
-class SudokuCell
-<<gui_struct>> SudokuCell
-SudokuCell --> CnfVariable
-SudokuCell --> AppState
+    class SudokuCell
+    <<gui_struct>> SudokuCell
+    SudokuCell --> AppState
+    SudokuCell --> CnfVariable
 
-class ConstraintList
-<<struct>> ConstraintList
+    class sudoku_grid
+    <<gui_mod>> sudoku_grid
+    sudoku_grid --> SATApp
+    sudoku_grid --> CnfVariable
 
-class Trail
-<<struct>> Trail
-Trail --> CnfVariable
-Trail --> EncodingType
+    class SATApp
+    <<struct>> SATApp
+    SATApp *-- "81" SudokuCell
+    SATApp *-- ConstraintList
+    SATApp *-- Trail
+    SATApp *-- CadicalCallbackWrapper
+    SATApp *-- Solver
+    SATApp *-- "*" CnfVariable
+    SATApp *-- AppState
+    SATApp *-- GenericError
 
-class CadicalCallbackWrapper
-<<struct>> CadicalCallbackWrapper
-CadicalCallbackWrapper --> CaDiCal
+    class AppState
+    <<struct>> AppState
+    AppState *-- ListFilter
+    AppState *-- EncodingType
+    AppState *-- Statistics
+    AppState *-- Warning
+    AppState --> ConstraintList
+    AppState --> Trail
+    AppState -- CnfVariable
 
-class Solver
-<<struct>> Solver
-Solver --> CaDiCal
+    class controls
+    <<gui_mod>> controls
+    controls --> SATApp
+    controls *-- Solver
+    controls *-- EncodingType
+    controls *-- CadicalCallbackWrapper
+    controls *-- cnf
+    controls *-- Statistics
+    controls *-- sudoku
+    controls *-- Trail
 
-class CnfVariable
-<<struct>> CnfVariable
-CnfVariable --> EncodingType
-CnfVariable --* cnf
+    class EncodingType
+    <<enum>> EncodingType
 
-class AppState
-<<struct>> AppState
-AppState *-- ListFilter
-AppState *-- EncodingType
-AppState *-- Warning
+    class CnfVariable
+    <<enum>> CnfVariable
+    CnfVariable --> EncodingType
+    CnfVariable --* cnf
 
-class ListFilter
-<<struct>> ListFilter
-ListFilter --> EncodingType
-ListFilter --> CnfVariable
-ListFilter --> ConstraintList
-ListFilter --> Trail
+    class cnf
+    <<mod>> cnf
+    cnf *-- binary_encoding
+    cnf *-- decimal_encoding
 
-class EncodingType
-<<enum>> EncodingType
+    class binary_encoding
+    <<mod>> binary_encoding
+    binary_encoding --> CadicalCallbackWrapper
+    binary_encoding --> Solver
 
-class CaDiCal
-<<dependency>> CaDiCal
+    class decimal_encoding
+    <<mod>> decimal_encoding
+    decimal_encoding --> CadicalCallbackWrapper
+    decimal_encoding --> Solver
 
-class cnf
-<<mod>> cnf
-cnf *-- binary_encoding
-cnf *-- decimal_encoding
+    class ctrl_obj
+    <<mod>> ctrl_obj
+    ctrl_obj -- ControllableObj
+    ctrl_obj -- ConstraintList
+    ctrl_obj --> AppState
+    ctrl_obj --> CnfVariable
+    ctrl_obj --> Trail
 
-class binary_encoding
-<<mod>> binary_encoding
-binary_encoding --> CadicalCallbackWrapper
-binary_encoding --> Solver
+    class ControllableObj
+    <<trait>> ControllableObj
+    ControllableObj *-- AppState
+    ControllableObj *-- CnfVariable
 
-class decimal_encoding
-<<mod>> decimal_encoding
-decimal_encoding --> CadicalCallbackWrapper
-decimal_encoding --> Solver
+    class ConstraintList
+    <<struct>> ConstraintList
+    ConstraintList --> ControllableObj
+    ConstraintList *-- CnfVariable
+    ConstraintList *-- Trail
 
-class controllable_list
-<<gui_mod>> controllable_list
-controllable_list -- SATApp
-controllable_list --> CnfVariable
-controllable_list --> ctrl_obj
-controllable_list --> SudokuCell
+    class controllable_list
+    <<gui_mod>> controllable_list
+    controllable_list --> SATApp
+    controllable_list *-- CnfVariable
+    controllable_list *-- ControllableObj
+    controllable_list *-- ConstraintList
+    controllable_list *-- SudokuCell
 
-class ctrl_obj
-<<mod>> ctrl_obj
-ctrl_obj --> CnfVariable
-ctrl_obj --> AppState
-ctrl_obj --> Trail
+    class ListFilter
+    <<struct>> ListFilter
+    ListFilter --> ConstraintList
+    ListFilter --> Trail
+    ListFilter --> EncodingType
+    ListFilter --> CnfVariable
 
-class controls
-<<gui_mod>> controls
-controls -- SATApp
+    class Trail
+    <<struct>> Trail
+    Trail --> CnfVariable
+    Trail --> EncodingType
 
-class sudoku_grid
-<<gui_mod>> sudoku_grid
-sudoku_grid -- SATApp
-sudoku_grid --> CnfVariable
+    class Statistics
+    <<struct>> Statistics
+    Statistics --> CadicalStats
+    Statistics --> EncodingType
 
-class sudoku
-<<mod>> sudoku
-sudoku --> EncodingType
-sudoku --> CadicalCallbackWrapper
-sudoku --> Solver
-sudoku <-- controls
+    class statistics
+    <<gui_mod>> statistics
+    statistics --> SATApp
+    statistics *-- Statistics
+    statistics *-- EncodingType
+    statistics *-- Solver
+    statistics -- sudoku
 
-class Warning
-<<struct>> Warning
+    class Warning
+    <<struct>> Warning
+
+    class GenericError
+    <<struct>> GenericError
+
+    class CaDiCal
+    <<dependency>> CaDiCal
+
+    class CadicalCallbackWrapper
+    <<struct>> CadicalCallbackWrapper
+    CadicalCallbackWrapper --> CaDiCal
+    CadicalCallbackWrapper *-- ConstraintList
+    CadicalCallbackWrapper *-- Trail
+
+    class Solver
+    <<struct>> Solver
+    Solver --> CaDiCal
+
+    class CadicalStats
+    <<dependency>> CadicalStats
+    CadicalStats --> CaDiCal
+
 ```
 
 ## Known issues
