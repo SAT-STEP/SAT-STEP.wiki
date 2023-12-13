@@ -33,7 +33,7 @@ You can use the `cargo` command `cargo doc --open --no-deps --document-private-i
 ├── error.rs			-  Struct for errors
 ├── filtering.rs		-  Code for filtering the constraint list shown in the GUI
 ├── gui
-│   ├── conrollable_list.rs	-  GUI for listing 'controllable objects' (constraints)
+│   ├── controllable_list.rs	-  GUI for listing 'controllable objects' (constraints)
 │   ├── controls.rs		-  GUI code for all the separate controls on the left side (buttons, text_input, checkboxes, etc.)
 │   ├── statistics.rs		-  GUI code for presenting sudoku statistics and allowing CVS file exporting
 │   ├── sudoku_cell.rs		-  Struct and GUI code for an individual sudoku cell
