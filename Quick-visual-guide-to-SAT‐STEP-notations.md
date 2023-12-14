@@ -2,7 +2,7 @@
 # Constraint list
 
 ## Underlined variables
-The variables of a constraint that are <ins>underlined</ins> are _satisfied_, meaning that they hold true in the solution.
+The variables of a constraint that are <ins>underlined</ins> are _satisfied_, meaning they are true in the solution.
 ![underlined constraints](https://github.com/SAT-STEP/SAT-STEP/assets/94612974/9eba7ff1-1ee3-4605-8454-cb68a386ace1)
 
 ## Red and grey variables
