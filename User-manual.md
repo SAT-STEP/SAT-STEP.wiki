@@ -42,7 +42,7 @@ Input files should look like this for example:
 
 ## Manual input, editing and saving
 
-It is possible to enter a sudoku manually with the "New" button. An indicator "N" will appear on the top left of the grid. Select a cell by clicking on it, or move the selection with the arrow keys. Set a clue with the number keys, or clear a clue with backspace. You can also edit a sudoku you previously entered, or read from a file, using the same controls. This is done with the "Edit" button. You can save a solved or unsolved sudoku for later with "Save".
+It is possible to enter a sudoku manually with the "New - N" button. An indicator "IN" will appear on the top left of the grid. Select a cell by clicking on it, or move the selection with the arrow keys. Set a clue with the number keys, or clear a clue with backspace. You can also edit a sudoku you previously entered, or read from a file, using the same controls. This is done with the "Edit" button. You can save a solved or unsolved sudoku for later with "Save - S".
 
 # Selecting the encoding
 
