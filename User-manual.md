@@ -1,5 +1,4 @@
 # Installation and updating
-
 1. Install Rust. Please follow the official [instructions](https://www.rust-lang.org/tools/install). Any version `>=1.72` should work according to Rust's promises of backwards compatibility, but version `1.72` is what was used during development.
 2. There are two options for downloading the program. Downloading with `git clone` makes updating easy, but requires having `git` installed (On Linux `git` is usually already installed. You can check by running `git --version` in a terminal). Downloading directly from GitHub does not require `git`.
 
@@ -13,7 +12,7 @@
     - Download the GitHub [repository](https://github.com/SAT-STEP/SAT-STEP/archive/refs/heads/main.zip)
     - Extract the `.zip` archive
 
-3. In the program directory you downloaded, build the app by running `cargo build`
+3. In the program directory you downloaded, build the app by running `cargo build`. **If this does not work,** make sure you have a C++ compiler (such as MSVC or g++) installed. What compiler you install and how will depend on your system.
 4. Start the app by running `cargo run`. You should see the app window open.
 
 To update the program when using `git`, simply run `git pull` in the program directory. Without `git`, get the latest version by redoing step 2b of the installation and copying any sudoku files you have in the program directory over to the new one.
