@@ -87,3 +87,7 @@ You can set a max length for the constraints.
 ### Filter by cell
 
 You can click a sudoku cell, to only see the constraints where at least one of the conditions point to that cell. Clicking another cell changes the focused cell, and clicking the same one again clears the filter.
+
+## Statistics
+
+You can view various statistics about previously solved sudokus by clicking the "Statistics" button. There you can also export the history as a CSV file.
