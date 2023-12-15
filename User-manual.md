@@ -42,7 +42,7 @@ Input files should look like this for example:
 
 ## Manual input, editing and saving
 
-It is possible to enter a sudoku manually with the "New - N" button. An indicator "IN" will appear on the top left of the grid. Select a cell by clicking on it, or move the selection with the arrow keys. Set a clue with the number keys, or clear a clue with backspace. You can also edit a sudoku you previously entered, or read from a file, using the same controls. This is done with the "Edit" button. You can save a solved or unsolved sudoku for later with "Save - S".
+It is possible to enter a sudoku manually with the "New - N" button or pressing the N-key. An indicator "IN" will appear on the top left of the grid. Select a cell by clicking on it, or move the selection with the arrow keys. Set a clue with the number keys, or clear a clue with backspace. You can also edit a sudoku you previously entered, or read from a file, using the same controls. This is done with the "Edit" button. You can save a solved or unsolved sudoku for later with "Save - S" or pressing the S-key.
 
 # Selecting the encoding
 
@@ -50,7 +50,7 @@ The app allows you to choose between decimal and binary CNF encoding. You can al
 
 # Solving the sudoku
 
-You can solve the sudoku by clicking the "Process" button. This should not take long at all, and works even for an empty sudoku grid. After the solving has finished, you should see the sudoku grid filled on the right, and a list of constraints learned by CaDiCal on the left.
+You can solve the sudoku by clicking the "Process - P" button or pressing the P-key. This should not take long at all, and works even for an empty sudoku grid. After the solving has finished, you should see the sudoku grid filled on the right, and a list of constraints learned by CaDiCal on the left.
 
 # Inspecting the results
 
